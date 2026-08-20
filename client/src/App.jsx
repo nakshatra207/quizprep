@@ -2,6 +2,7 @@ import { Routes, Route, Link } from "react-router-dom";
 import Home from "./components/Home.jsx";
 import Quiz from "./components/Quiz.jsx";
 import Result from "./components/Result.jsx";
+import CreateQuiz from "./components/CreateQuiz.jsx";
 
 export default function App() {
   return (
@@ -15,6 +16,7 @@ export default function App() {
       <main className="app-main">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/create" element={<CreateQuiz />} />
           <Route path="/quiz/:category" element={<Quiz />} />
           <Route path="/result" element={<Result />} />
         </Routes>

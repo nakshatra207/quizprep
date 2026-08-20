@@ -1,105 +1,169 @@
-# QuizPrep — Technical & Aptitude Quiz Application
+# QuizPrep
 
-Students pick a subject, answer a set of questions, and get an instant score with history of past attempts.
+QuizPrep is a full-stack quiz application for technical and aptitude practice. Users can take ready-made quizzes, create their own MCQ quizzes, review answers, and track previous attempts.
+
+## Features
+
+- Browse quizzes by category: DBMS, Networks, OS, Programming, and Aptitude
+- Answer multiple-choice questions one at a time
+- Move backward and forward without losing selected answers
+- Submit a quiz and view percentage, correct answers, wrong answers, and review details
+- View recent attempt history
+- Create a custom quiz with a name and any number of four-option MCQs
+- Validate question text, unique options, and the correct answer before saving
+- Store questions and results in local JSON files without a database
 
 ## Tech Stack
 
-- **Frontend:** React + Vite + JavaScript + CSS
-- **Backend:** Node.js + Express.js
-- **Data:** JSON files (`questions.json`, `results.json`)
-- **API:** REST
+- **Frontend:** React 18, React Router, Vite, JavaScript, CSS
+- **Backend:** Node.js, Express, CORS
+- **Storage:** JSON files in `server/`
 
-## Folder Structure
+## Project Structure
 
-```
+```text
 QuizPrep/
 ├── client/
 │   ├── index.html
 │   └── src/
 │       ├── App.jsx
-│       ├── main.jsx
 │       ├── App.css
+│       ├── main.jsx
 │       ├── components/
+│       │   ├── CreateQuiz.jsx
 │       │   ├── Home.jsx
 │       │   ├── Quiz.jsx
 │       │   └── Result.jsx
-│       └── services/
-│           └── api.js
+│       └── services/api.js
 ├── server/
-│   ├── server.js
 │   ├── questions.json
-│   └── results.json
+│   ├── results.json
+│   └── server.js
 ├── package.json
 └── README.md
 ```
 
-## Features
-
-1. Select category (DBMS, Networks, OS, Programming, Aptitude)
-2. Start quiz
-3. Display questions one at a time
-4. Next / Previous navigation
-5. Submit quiz
-6. Calculate score (correct, wrong, percentage)
-7. Show result + review answers + attempt history
-
-## API Endpoints
-
-| Method | Endpoint                     | Description                        |
-|--------|-------------------------------|-------------------------------------|
-| GET    | `/api/questions`              | All questions                       |
-| GET    | `/api/questions/:category`    | Questions filtered by category      |
-| POST   | `/api/results`                | Save a completed quiz attempt       |
-| GET    | `/api/results`                | Attempt history (most recent first) |
-
 ## Getting Started
 
-### 1. Install dependencies
+### Install dependencies
 
-From the `QuizPrep/` root:
+From the project root:
 
 ```bash
 npm run install:all
 ```
 
-This installs dependencies for both `server/` and `client/`.
+### Run the application
 
-(If you don't want to use the root scripts, you can instead run `npm install` inside `server/` and `client/` separately.)
-
-### 2. Run the backend
+The easiest way to start the complete project is:
 
 ```bash
-npm run server
+./run.sh
 ```
 
-Starts the Express API on **http://localhost:5000**.
+The script installs dependencies when needed, starts both servers, and stops them together when you press `Ctrl+C`. If a requested port is already occupied, it automatically selects the next available port and keeps the frontend proxy pointed at the matching API port.
 
-### 3. Run the frontend
-
-In a separate terminal:
+You can choose starting ports yourself when needed:
 
 ```bash
-npm run client
+API_PORT=5001 FRONTEND_PORT=5175 ./run.sh
 ```
 
-Starts the Vite dev server on **http://localhost:5173** (proxies `/api` requests to the backend automatically).
+You can also run both services through the npm script:
 
-### Or run both together
+Run both the API and frontend together:
 
 ```bash
 npm run dev
 ```
 
-(Requires `concurrently`, installed via `npm run install:all` at the root.)
+Or run them separately:
 
-## How It Works
+```bash
+# Terminal 1
+npm run server
 
-- **Home** — fetches all questions, groups them by category, and lets the student pick one before starting.
-- **Quiz** — fetches questions for the selected category, tracks the current question and selected answers, and supports moving forward/back before submitting.
-- **Submit** — on submit, the score is calculated client-side, POSTed to `/api/results` for persistence, and the student is routed to the Result screen.
-- **Result** — shows score, correct/wrong breakdown, an optional answer review, and a list of past attempts pulled from `/api/results`.
+# Terminal 2
+npm run client
+```
 
-## Notes
+Default URLs:
 
-- Data is stored in flat JSON files under `server/` — no database required.
-- `results.json` starts as an empty array (`[]`) and grows with every submitted quiz.
+- Frontend: http://localhost:5173
+- API: http://localhost:5000
+
+If port `5000` is already occupied, start the backend on another port and point Vite to it:
+
+```bash
+PORT=5001 npm run server
+API_PROXY_TARGET=http://localhost:5001 npm run client
+```
+
+## Create A Quiz
+
+Open `/create` from the home screen or visit:
+
+```text
+http://localhost:5173/create
+```
+
+Enter a quiz name, add one or more questions, provide four unique options for each, select the correct answer, and save the quiz. New questions are appended to `server/questions.json` and immediately become available on the home screen. The builder and API support any quiz size from 1 to 30 questions.
+
+## Question Format
+
+Questions are stored as MCQs in `server/questions.json`:
+
+```json
+{
+	"id": 41,
+	"type": "mcq",
+	"category": "JavaScript Basics",
+	"question": "Which keyword declares a block-scoped variable?",
+	"options": ["var", "let", "def", "static"],
+	"answer": "let"
+}
+```
+
+## API Reference
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/api/questions` | Return all questions |
+| `GET` | `/api/questions/:category` | Return questions for one category |
+| `POST` | `/api/quizzes` | Validate and save a new MCQ quiz |
+| `POST` | `/api/results` | Save a completed quiz result |
+| `GET` | `/api/results` | Return recent quiz attempts |
+
+Example request for creating a quiz:
+
+```json
+{
+	"category": "JavaScript Basics",
+	"questions": [
+		{
+			"question": "Which keyword declares a block-scoped variable?",
+			"options": ["var", "let", "def", "static"],
+			"answer": "let"
+		}
+	]
+}
+```
+
+## Scripts
+
+| Command | Purpose |
+| --- | --- |
+| `npm run install:all` | Install client and server dependencies |
+| `npm run dev` | Run backend and frontend together |
+| `npm run server` | Start the Express API |
+| `npm run client` | Start the Vite development server |
+| `npm run build --prefix client` | Create a production frontend build |
+
+## Data Storage
+
+This project uses flat files for simple local development:
+
+- `server/questions.json` stores the question bank
+- `server/results.json` stores submitted quiz attempts
+
+There is no database setup required. For production use, replace the JSON helpers in `server/server.js` with a persistent database or hosted storage service.

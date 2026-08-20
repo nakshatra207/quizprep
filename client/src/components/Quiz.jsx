@@ -57,10 +57,15 @@ export default function Quiz() {
   }
 
   async function handleSubmit() {
+    if (!questions || questions.length === 0) {
+      setError("No questions available to submit");
+      return;
+    }
+    
     setSubmitting(true);
     let correct = 0;
     questions.forEach((q, i) => {
-      if (answers[i] === q.answer) correct += 1;
+      if (q && answers[i] === q.answer) correct += 1;
     });
     const total = questions.length;
     const wrong = total - correct;
@@ -85,9 +90,9 @@ export default function Quiz() {
         state: {
           result: { ...payload, date: new Date().toISOString() },
           detail: questions.map((q, i) => ({
-            question: q.question,
-            options: q.options,
-            correctAnswer: q.answer,
+            question: q?.question || "Question not available",
+            options: q?.options || [],
+            correctAnswer: q?.answer || "N/A",
             selected: answers[i],
           })),
         },
@@ -118,6 +123,17 @@ export default function Quiz() {
   const isLast = currentIndex === questions.length - 1;
   const isFirst = currentIndex === 0;
   const answeredCount = answers.filter((a) => a !== null).length;
+
+  if (!current) {
+    return (
+      <div className="screen quiz-screen">
+        <p className="status-text error-text">Error: Could not load question. Please try again.</p>
+        <button className="btn btn-secondary" onClick={() => navigate("/")} type="button">
+          Back to categories
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div className="screen quiz-screen">

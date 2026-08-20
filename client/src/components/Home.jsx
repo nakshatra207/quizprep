@@ -28,12 +28,14 @@ export default function Home() {
           counts[q.category] = (counts[q.category] || 0) + 1;
         });
         if (!cancelled) {
-          setCategories(Object.entries(counts));
+          // Sort categories alphabetically for consistent ordering
+          const sorted = Object.entries(counts).sort(([a], [b]) => a.localeCompare(b));
+          setCategories(sorted);
           setLoading(false);
         }
       } catch (err) {
         if (!cancelled) {
-          setError("Could not reach the server. Is the backend running on port 5000?");
+          setError("Could not reach the server. Check that the backend is running.");
           setLoading(false);
         }
       }
@@ -62,10 +64,22 @@ export default function Home() {
         </p>
       </div>
 
+      <button className="create-quiz-link" type="button" onClick={() => navigate("/create")}>
+        <span className="create-quiz-icon" aria-hidden="true">+</span>
+        <span>
+          <strong>Create your own quiz</strong>
+          <small>Add custom MCQ questions to the question bank</small>
+        </span>
+      </button>
+
       {loading && <p className="status-text">Loading categories…</p>}
       {error && <p className="status-text error-text">{error}</p>}
 
-      {!loading && !error && (
+      {!loading && !error && categories.length === 0 && (
+        <p className="status-text">No categories available. Please check if the server is running.</p>
+      )}
+
+      {!loading && !error && categories.length > 0 && (
         <>
           <div className="category-grid">
             {categories.map(([name, count]) => {

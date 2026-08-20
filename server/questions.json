@@ -1,42 +1,548 @@
 [
-  { "id": 1, "category": "DBMS", "question": "Which key uniquely identifies a record in a table?", "options": ["Foreign Key", "Primary Key", "Candidate Key", "Composite Key"], "answer": "Primary Key" },
-  { "id": 2, "category": "DBMS", "question": "Which normal form removes partial dependency?", "options": ["1NF", "2NF", "3NF", "BCNF"], "answer": "2NF" },
-  { "id": 3, "category": "DBMS", "question": "Which SQL clause is used to filter grouped records?", "options": ["WHERE", "GROUP BY", "HAVING", "ORDER BY"], "answer": "HAVING" },
-  { "id": 4, "category": "DBMS", "question": "Which join returns all rows from both tables, matched or not?", "options": ["INNER JOIN", "LEFT JOIN", "RIGHT JOIN", "FULL OUTER JOIN"], "answer": "FULL OUTER JOIN" },
-  { "id": 5, "category": "DBMS", "question": "A transaction property ensuring the database moves from one valid state to another is called?", "options": ["Atomicity", "Consistency", "Isolation", "Durability"], "answer": "Consistency" },
-  { "id": 6, "category": "DBMS", "question": "Which index structure is commonly used by relational databases?", "options": ["Linked List", "B+ Tree", "Stack", "Queue"], "answer": "B+ Tree" },
-  { "id": 7, "category": "DBMS", "question": "What does ACID stand for in the 'I'?", "options": ["Integration", "Isolation", "Indexing", "Instance"], "answer": "Isolation" },
-  { "id": 8, "category": "DBMS", "question": "Which command removes a table's structure and data permanently?", "options": ["DELETE", "TRUNCATE", "DROP", "REMOVE"], "answer": "DROP" },
-  { "id": 9, "category": "Networks", "question": "Which protocol resolves domain names to IP addresses?", "options": ["HTTP", "DNS", "FTP", "SMTP"], "answer": "DNS" },
-  { "id": 10, "category": "Networks", "question": "Which layer of the OSI model handles routing?", "options": ["Data Link", "Network", "Transport", "Session"], "answer": "Network" },
-  { "id": 11, "category": "Networks", "question": "Which protocol guarantees reliable, ordered delivery of data?", "options": ["UDP", "IP", "TCP", "ICMP"], "answer": "TCP" },
-  { "id": 12, "category": "Networks", "question": "What is the default port for HTTPS?", "options": ["21", "80", "443", "8080"], "answer": "443" },
-  { "id": 13, "category": "Networks", "question": "Which device operates at the Data Link layer to forward frames using MAC addresses?", "options": ["Hub", "Switch", "Router", "Repeater"], "answer": "Switch" },
-  { "id": 14, "category": "Networks", "question": "Which protocol assigns IP addresses dynamically to devices on a network?", "options": ["DHCP", "ARP", "NAT", "DNS"], "answer": "DHCP" },
-  { "id": 15, "category": "Networks", "question": "What does ARP stand for?", "options": ["Address Resolution Protocol", "Application Routing Protocol", "Automatic Response Protocol", "Address Reply Protocol"], "answer": "Address Resolution Protocol" },
-  { "id": 16, "category": "Networks", "question": "Which topology connects every node directly to every other node?", "options": ["Star", "Bus", "Mesh", "Ring"], "answer": "Mesh" },
-  { "id": 17, "category": "OS", "question": "Which scheduling algorithm can cause starvation of long processes?", "options": ["FCFS", "Round Robin", "Shortest Job First", "Priority Scheduling"], "answer": "Priority Scheduling" },
-  { "id": 18, "category": "OS", "question": "What is a deadlock?", "options": ["A process using too much CPU", "Two or more processes waiting indefinitely for each other", "A process that has finished execution", "A memory leak"], "answer": "Two or more processes waiting indefinitely for each other" },
-  { "id": 19, "category": "OS", "question": "Which memory management technique divides memory into fixed-size blocks?", "options": ["Paging", "Segmentation", "Swapping", "Caching"], "answer": "Paging" },
-  { "id": 20, "category": "OS", "question": "What is the smallest unit of CPU scheduling?", "options": ["Process", "Thread", "Program", "Job"], "answer": "Thread" },
-  { "id": 21, "category": "OS", "question": "Which of these is NOT one of the four necessary conditions for deadlock?", "options": ["Mutual Exclusion", "Hold and Wait", "Preemption", "Circular Wait"], "answer": "Preemption" },
-  { "id": 22, "category": "OS", "question": "Which system call creates a new process in Unix-like systems?", "options": ["exec()", "fork()", "wait()", "exit()"], "answer": "fork()" },
-  { "id": 23, "category": "OS", "question": "Virtual memory allows a process to run when it is:", "options": ["Fully loaded in RAM", "Partially loaded in RAM", "Only in cache", "Only in ROM"], "answer": "Partially loaded in RAM" },
-  { "id": 24, "category": "Programming", "question": "What is the time complexity of binary search on a sorted array?", "options": ["O(n)", "O(log n)", "O(n log n)", "O(1)"], "answer": "O(log n)" },
-  { "id": 25, "category": "Programming", "question": "Which data structure uses LIFO order?", "options": ["Queue", "Stack", "Linked List", "Tree"], "answer": "Stack" },
-  { "id": 26, "category": "Programming", "question": "Which sorting algorithm has the best average time complexity of O(n log n) and is comparison-based?", "options": ["Bubble Sort", "Insertion Sort", "Merge Sort", "Selection Sort"], "answer": "Merge Sort" },
-  { "id": 27, "category": "Programming", "question": "In OOP, hiding internal details and showing only functionality is called?", "options": ["Inheritance", "Polymorphism", "Abstraction", "Encapsulation"], "answer": "Abstraction" },
-  { "id": 28, "category": "Programming", "question": "Which data structure is used for implementing recursion?", "options": ["Queue", "Stack", "Array", "Graph"], "answer": "Stack" },
-  { "id": 29, "category": "Programming", "question": "What does JSON stand for?", "options": ["Java Standard Object Notation", "JavaScript Object Notation", "Joined Script Object Network", "JavaScript Oriented Notation"], "answer": "JavaScript Object Notation" },
-  { "id": 30, "category": "Programming", "question": "Which of these is a non-linear data structure?", "options": ["Array", "Linked List", "Tree", "Stack"], "answer": "Tree" },
-  { "id": 31, "category": "Programming", "question": "What is the worst-case time complexity of quicksort?", "options": ["O(n log n)", "O(n)", "O(n^2)", "O(log n)"], "answer": "O(n^2)" },
-  { "id": 32, "category": "Programming", "question": "Which HTTP method is idempotent and used to update a resource fully?", "options": ["POST", "PUT", "PATCH", "GET"], "answer": "PUT" },
-  { "id": 33, "category": "Aptitude", "question": "If a train travels 60 km in 45 minutes, what is its speed in km/h?", "options": ["70 km/h", "75 km/h", "80 km/h", "90 km/h"], "answer": "80 km/h" },
-  { "id": 34, "category": "Aptitude", "question": "What is 15% of 200?", "options": ["20", "25", "30", "35"], "answer": "30" },
-  { "id": 35, "category": "Aptitude", "question": "A sum of money doubles itself in 8 years at simple interest. What is the rate of interest?", "options": ["10%", "12.5%", "15%", "20%"], "answer": "12.5%" },
-  { "id": 36, "category": "Aptitude", "question": "If the ratio of two numbers is 3:4 and their sum is 42, find the larger number.", "options": ["18", "20", "24", "28"], "answer": "24" },
-  { "id": 37, "category": "Aptitude", "question": "Find the next number in the series: 2, 6, 12, 20, 30, ?", "options": ["36", "40", "42", "44"], "answer": "42" },
-  { "id": 38, "category": "Aptitude", "question": "A can complete a work in 10 days, B in 15 days. Working together, how many days will they take?", "options": ["5 days", "6 days", "7 days", "8 days"], "answer": "6 days" },
-  { "id": 39, "category": "Aptitude", "question": "What is the average of the first 10 natural numbers?", "options": ["4.5", "5", "5.5", "6"], "answer": "5.5" },
-  { "id": 40, "category": "Aptitude", "question": "If CODING is written as DPEJOH, how is FLYING written?", "options": ["GMZJOH", "GMZJHO", "GNZJOH", "GMYJOH"], "answer": "GMZJOH" }
+  {
+    "id": 1,
+    "type": "mcq",
+    "category": "DBMS",
+    "question": "Which key uniquely identifies a record in a table?",
+    "options": [
+      "Foreign Key",
+      "Primary Key",
+      "Candidate Key",
+      "Composite Key"
+    ],
+    "answer": "Primary Key"
+  },
+  {
+    "id": 2,
+    "type": "mcq",
+    "category": "DBMS",
+    "question": "Which normal form removes partial dependency?",
+    "options": [
+      "1NF",
+      "2NF",
+      "3NF",
+      "BCNF"
+    ],
+    "answer": "2NF"
+  },
+  {
+    "id": 3,
+    "type": "mcq",
+    "category": "DBMS",
+    "question": "Which SQL clause is used to filter grouped records?",
+    "options": [
+      "WHERE",
+      "GROUP BY",
+      "HAVING",
+      "ORDER BY"
+    ],
+    "answer": "HAVING"
+  },
+  {
+    "id": 4,
+    "type": "mcq",
+    "category": "DBMS",
+    "question": "Which join returns all rows from both tables, matched or not?",
+    "options": [
+      "INNER JOIN",
+      "LEFT JOIN",
+      "RIGHT JOIN",
+      "FULL OUTER JOIN"
+    ],
+    "answer": "FULL OUTER JOIN"
+  },
+  {
+    "id": 5,
+    "type": "mcq",
+    "category": "DBMS",
+    "question": "A transaction property ensuring the database moves from one valid state to another is called?",
+    "options": [
+      "Atomicity",
+      "Consistency",
+      "Isolation",
+      "Durability"
+    ],
+    "answer": "Consistency"
+  },
+  {
+    "id": 6,
+    "type": "mcq",
+    "category": "DBMS",
+    "question": "Which index structure is commonly used by relational databases?",
+    "options": [
+      "Linked List",
+      "B+ Tree",
+      "Stack",
+      "Queue"
+    ],
+    "answer": "B+ Tree"
+  },
+  {
+    "id": 7,
+    "type": "mcq",
+    "category": "DBMS",
+    "question": "What does ACID stand for in the 'I'?",
+    "options": [
+      "Integration",
+      "Isolation",
+      "Indexing",
+      "Instance"
+    ],
+    "answer": "Isolation"
+  },
+  {
+    "id": 8,
+    "type": "mcq",
+    "category": "DBMS",
+    "question": "Which command removes a table's structure and data permanently?",
+    "options": [
+      "DELETE",
+      "TRUNCATE",
+      "DROP",
+      "REMOVE"
+    ],
+    "answer": "DROP"
+  },
+  {
+    "id": 9,
+    "type": "mcq",
+    "category": "Networks",
+    "question": "Which protocol resolves domain names to IP addresses?",
+    "options": [
+      "HTTP",
+      "DNS",
+      "FTP",
+      "SMTP"
+    ],
+    "answer": "DNS"
+  },
+  {
+    "id": 10,
+    "type": "mcq",
+    "category": "Networks",
+    "question": "Which layer of the OSI model handles routing?",
+    "options": [
+      "Data Link",
+      "Network",
+      "Transport",
+      "Session"
+    ],
+    "answer": "Network"
+  },
+  {
+    "id": 11,
+    "type": "mcq",
+    "category": "Networks",
+    "question": "Which protocol guarantees reliable, ordered delivery of data?",
+    "options": [
+      "UDP",
+      "IP",
+      "TCP",
+      "ICMP"
+    ],
+    "answer": "TCP"
+  },
+  {
+    "id": 12,
+    "type": "mcq",
+    "category": "Networks",
+    "question": "What is the default port for HTTPS?",
+    "options": [
+      "21",
+      "80",
+      "443",
+      "8080"
+    ],
+    "answer": "443"
+  },
+  {
+    "id": 13,
+    "type": "mcq",
+    "category": "Networks",
+    "question": "Which device operates at the Data Link layer to forward frames using MAC addresses?",
+    "options": [
+      "Hub",
+      "Switch",
+      "Router",
+      "Repeater"
+    ],
+    "answer": "Switch"
+  },
+  {
+    "id": 14,
+    "type": "mcq",
+    "category": "Networks",
+    "question": "Which protocol assigns IP addresses dynamically to devices on a network?",
+    "options": [
+      "DHCP",
+      "ARP",
+      "NAT",
+      "DNS"
+    ],
+    "answer": "DHCP"
+  },
+  {
+    "id": 15,
+    "type": "mcq",
+    "category": "Networks",
+    "question": "What does ARP stand for?",
+    "options": [
+      "Address Resolution Protocol",
+      "Application Routing Protocol",
+      "Automatic Response Protocol",
+      "Address Reply Protocol"
+    ],
+    "answer": "Address Resolution Protocol"
+  },
+  {
+    "id": 16,
+    "type": "mcq",
+    "category": "Networks",
+    "question": "Which topology connects every node directly to every other node?",
+    "options": [
+      "Star",
+      "Bus",
+      "Mesh",
+      "Ring"
+    ],
+    "answer": "Mesh"
+  },
+  {
+    "id": 17,
+    "type": "mcq",
+    "category": "OS",
+    "question": "Which scheduling algorithm can cause starvation of long processes?",
+    "options": [
+      "FCFS",
+      "Round Robin",
+      "Shortest Job First",
+      "Priority Scheduling"
+    ],
+    "answer": "Priority Scheduling"
+  },
+  {
+    "id": 18,
+    "type": "mcq",
+    "category": "OS",
+    "question": "What is a deadlock?",
+    "options": [
+      "A process using too much CPU",
+      "Two or more processes waiting indefinitely for each other",
+      "A process that has finished execution",
+      "A memory leak"
+    ],
+    "answer": "Two or more processes waiting indefinitely for each other"
+  },
+  {
+    "id": 19,
+    "type": "mcq",
+    "category": "OS",
+    "question": "Which memory management technique divides memory into fixed-size blocks?",
+    "options": [
+      "Paging",
+      "Segmentation",
+      "Swapping",
+      "Caching"
+    ],
+    "answer": "Paging"
+  },
+  {
+    "id": 20,
+    "type": "mcq",
+    "category": "OS",
+    "question": "What is the smallest unit of CPU scheduling?",
+    "options": [
+      "Process",
+      "Thread",
+      "Program",
+      "Job"
+    ],
+    "answer": "Thread"
+  },
+  {
+    "id": 21,
+    "type": "mcq",
+    "category": "OS",
+    "question": "Which of these is NOT one of the four necessary conditions for deadlock?",
+    "options": [
+      "Mutual Exclusion",
+      "Hold and Wait",
+      "Preemption",
+      "Circular Wait"
+    ],
+    "answer": "Preemption"
+  },
+  {
+    "id": 22,
+    "type": "mcq",
+    "category": "OS",
+    "question": "Which system call creates a new process in Unix-like systems?",
+    "options": [
+      "exec()",
+      "fork()",
+      "wait()",
+      "exit()"
+    ],
+    "answer": "fork()"
+  },
+  {
+    "id": 23,
+    "type": "mcq",
+    "category": "OS",
+    "question": "Virtual memory allows a process to run when it is:",
+    "options": [
+      "Fully loaded in RAM",
+      "Partially loaded in RAM",
+      "Only in cache",
+      "Only in ROM"
+    ],
+    "answer": "Partially loaded in RAM"
+  },
+  {
+    "id": 24,
+    "type": "mcq",
+    "category": "Programming",
+    "question": "What is the time complexity of binary search on a sorted array?",
+    "options": [
+      "O(n)",
+      "O(log n)",
+      "O(n log n)",
+      "O(1)"
+    ],
+    "answer": "O(log n)"
+  },
+  {
+    "id": 25,
+    "type": "mcq",
+    "category": "Programming",
+    "question": "Which data structure uses LIFO order?",
+    "options": [
+      "Queue",
+      "Stack",
+      "Linked List",
+      "Tree"
+    ],
+    "answer": "Stack"
+  },
+  {
+    "id": 26,
+    "type": "mcq",
+    "category": "Programming",
+    "question": "Which sorting algorithm has the best average time complexity of O(n log n) and is comparison-based?",
+    "options": [
+      "Bubble Sort",
+      "Insertion Sort",
+      "Merge Sort",
+      "Selection Sort"
+    ],
+    "answer": "Merge Sort"
+  },
+  {
+    "id": 27,
+    "type": "mcq",
+    "category": "Programming",
+    "question": "In OOP, hiding internal details and showing only functionality is called?",
+    "options": [
+      "Inheritance",
+      "Polymorphism",
+      "Abstraction",
+      "Encapsulation"
+    ],
+    "answer": "Abstraction"
+  },
+  {
+    "id": 28,
+    "type": "mcq",
+    "category": "Programming",
+    "question": "Which data structure is used for implementing recursion?",
+    "options": [
+      "Queue",
+      "Stack",
+      "Array",
+      "Graph"
+    ],
+    "answer": "Stack"
+  },
+  {
+    "id": 29,
+    "type": "mcq",
+    "category": "Programming",
+    "question": "What does JSON stand for?",
+    "options": [
+      "Java Standard Object Notation",
+      "JavaScript Object Notation",
+      "Joined Script Object Network",
+      "JavaScript Oriented Notation"
+    ],
+    "answer": "JavaScript Object Notation"
+  },
+  {
+    "id": 30,
+    "type": "mcq",
+    "category": "Programming",
+    "question": "Which of these is a non-linear data structure?",
+    "options": [
+      "Array",
+      "Linked List",
+      "Tree",
+      "Stack"
+    ],
+    "answer": "Tree"
+  },
+  {
+    "id": 31,
+    "type": "mcq",
+    "category": "Programming",
+    "question": "What is the worst-case time complexity of quicksort?",
+    "options": [
+      "O(n log n)",
+      "O(n)",
+      "O(n^2)",
+      "O(log n)"
+    ],
+    "answer": "O(n^2)"
+  },
+  {
+    "id": 32,
+    "type": "mcq",
+    "category": "Programming",
+    "question": "Which HTTP method is idempotent and used to update a resource fully?",
+    "options": [
+      "POST",
+      "PUT",
+      "PATCH",
+      "GET"
+    ],
+    "answer": "PUT"
+  },
+  {
+    "id": 33,
+    "type": "mcq",
+    "category": "Aptitude",
+    "question": "If a train travels 60 km in 45 minutes, what is its speed in km/h?",
+    "options": [
+      "70 km/h",
+      "75 km/h",
+      "80 km/h",
+      "90 km/h"
+    ],
+    "answer": "80 km/h"
+  },
+  {
+    "id": 34,
+    "type": "mcq",
+    "category": "Aptitude",
+    "question": "What is 15% of 200?",
+    "options": [
+      "20",
+      "25",
+      "30",
+      "35"
+    ],
+    "answer": "30"
+  },
+  {
+    "id": 35,
+    "type": "mcq",
+    "category": "Aptitude",
+    "question": "A sum of money doubles itself in 8 years at simple interest. What is the rate of interest?",
+    "options": [
+      "10%",
+      "12.5%",
+      "15%",
+      "20%"
+    ],
+    "answer": "12.5%"
+  },
+  {
+    "id": 36,
+    "type": "mcq",
+    "category": "Aptitude",
+    "question": "If the ratio of two numbers is 3:4 and their sum is 42, find the larger number.",
+    "options": [
+      "18",
+      "20",
+      "24",
+      "28"
+    ],
+    "answer": "24"
+  },
+  {
+    "id": 37,
+    "type": "mcq",
+    "category": "Aptitude",
+    "question": "Find the next number in the series: 2, 6, 12, 20, 30, ?",
+    "options": [
+      "36",
+      "40",
+      "42",
+      "44"
+    ],
+    "answer": "42"
+  },
+  {
+    "id": 38,
+    "type": "mcq",
+    "category": "Aptitude",
+    "question": "A can complete a work in 10 days, B in 15 days. Working together, how many days will they take?",
+    "options": [
+      "5 days",
+      "6 days",
+      "7 days",
+      "8 days"
+    ],
+    "answer": "6 days"
+  },
+  {
+    "id": 39,
+    "type": "mcq",
+    "category": "Aptitude",
+    "question": "What is the average of the first 10 natural numbers?",
+    "options": [
+      "4.5",
+      "5",
+      "5.5",
+      "6"
+    ],
+    "answer": "5.5"
+  },
+  {
+    "id": 40,
+    "type": "mcq",
+    "category": "Aptitude",
+    "question": "If CODING is written as DPEJOH, how is FLYING written?",
+    "options": [
+      "GMZJOH",
+      "GMZJHO",
+      "GNZJOH",
+      "GMYJOH"
+    ],
+    "answer": "GMZJOH"
+  },
+  {
+    "id": 41,
+    "type": "mcq",
+    "category": "gta",
+    "question": "who is victor van doom ?",
+    "options": [
+      "spiderman",
+      "jason",
+      "robert downey jr",
+      "peter parker"
+    ],
+    "answer": "spiderman"
+  },
+  {
+    "id": 42,
+    "type": "mcq",
+    "category": "avengers",
+    "question": "who is steve",
+    "options": [
+      "gta",
+      "d",
+      "sd",
+      "f"
+    ],
+    "answer": "gta"
+  }
 ]

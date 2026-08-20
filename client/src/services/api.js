@@ -20,6 +20,16 @@ export async function getQuestionsByCategory(category) {
   return handleResponse(res);
 }
 
+// POST /api/quizzes -> save a new MCQ quiz
+export async function createQuiz(quiz) {
+  const res = await fetch(`${BASE_URL}/quizzes`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(quiz),
+  });
+  return handleResponse(res);
+}
+
 // POST /api/results -> save a completed quiz attempt
 export async function submitResult(result) {
   const res = await fetch(`${BASE_URL}/results`, {
